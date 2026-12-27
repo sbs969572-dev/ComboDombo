@@ -1,6 +1,5 @@
 package com.example.client;
 
-import com.example.mixin.client.MinecraftAccessor;
 import net.minecraft.client.User;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -31,7 +30,6 @@ public class ComboAfkScreen extends Screen {
     protected void init() {
         int cx = this.width / 2;
 
-        // Yuqori tugmalar: Add Account | Go AFK | Borish | Chat | Close
         this.addRenderableWidget(Button.builder(Component.literal("Add Account"), b -> {
             showAddForm = !showAddForm;
             this.rebuildWidgets();
@@ -58,7 +56,6 @@ public class ComboAfkScreen extends Screen {
 
         int listStartY = 58;
 
-        // Add Account formasi
         if (showAddForm) {
             nickInput = new EditBox(this.font, cx - 195, 55, 95, 20, Component.literal("Nick"));
             nickInput.setHint(Component.literal("Nick..."));
@@ -91,18 +88,15 @@ public class ComboAfkScreen extends Screen {
             listStartY = 85;
         }
 
-        // Akkauntlar ro'yxati: [Nick] [Play] [Start] [Edit] [X]
         for (int i = 0; i < AccountManager.ACCOUNTS.size(); i++) {
             final int index = i;
             AccountManager.AccountEntry acc = AccountManager.ACCOUNTS.get(i);
             int rowY = listStartY + (i * 24);
 
-            // Play (Asosiy oynaga o'tib kirish)
             this.addRenderableWidget(Button.builder(Component.literal("§aPlay"), b -> {
                 switchAndConnect(acc);
             }).bounds(cx - 10, rowY, 45, 20).build());
 
-            // Start (Orqa fonda bot sifatida serverga ulash)
             boolean isRunning = BackgroundBotManager.isBotRunning(acc.nick);
             String startLabel = isRunning ? "§eRunning" : "§bStart";
             this.addRenderableWidget(Button.builder(Component.literal(startLabel), b -> {
@@ -110,14 +104,12 @@ public class ComboAfkScreen extends Screen {
                 this.rebuildWidgets();
             }).bounds(cx + 40, rowY, 55, 20).build());
 
-            // Edit
             this.addRenderableWidget(Button.builder(Component.literal("Edit"), b -> {
                 if (this.minecraft != null) {
                     this.minecraft.setScreen(new EditAccountScreen(this, acc));
                 }
             }).bounds(cx + 100, rowY, 40, 20).build());
 
-            // X (O'chirish)
             this.addRenderableWidget(Button.builder(Component.literal("§cX"), b -> {
                 BackgroundBotManager.stopBot(acc.nick);
                 AccountManager.ACCOUNTS.remove(index);
@@ -134,7 +126,7 @@ public class ComboAfkScreen extends Screen {
 
         ServerAddress address = ServerAddress.parseString(acc.serverIp);
         ServerData data = new ServerData("ComboAfk", acc.serverIp, ServerData.Type.OTHER);
-        ConnectScreen.startConnecting(this, this.minecraft, address, data, false, null);
+        ConnectScreen.startConnecting(new JoinMultiplayerScreen(new TitleScreen()), this.minecraft, address, data, false, null);
     }
 
     private double parseDoubleSafe(String s) {
