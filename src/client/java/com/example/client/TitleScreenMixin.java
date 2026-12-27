@@ -1,10 +1,9 @@
-package com.example.mixin.client;
+package com.example.client;
 
-import com.example.client.ComboAfkScreen;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.network.chat.Component;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -12,17 +11,17 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(PauseScreen.class)
-public abstract class PauseScreenMixin extends Screen {
+@Mixin(TitleScreen.class)
+public abstract class TitleScreenMixin extends Screen {
     @Unique
     private Button comboAfkHoverBtn;
 
-    protected PauseScreenMixin(Component title) {
+    protected TitleScreenMixin(Component title) {
         super(title);
     }
 
     @Inject(method = "init", at = @At("RETURN"))
-    private void initPauseHover(CallbackInfo ci) {
+    private void initHoverBtn(CallbackInfo ci) {
         comboAfkHoverBtn = Button.builder(Component.literal("§eComboAfk"), btn -> {
             if (this.minecraft != null) {
                 this.minecraft.setScreen(new ComboAfkScreen(this));
@@ -33,10 +32,9 @@ public abstract class PauseScreenMixin extends Screen {
     }
 
     @Inject(method = "render", at = @At("HEAD"))
-    private void checkPauseHover(GuiGraphics graphics, int mouseX, int mouseY, float delta, CallbackInfo ci) {
+    private void checkHover(GuiGraphics graphics, int mouseX, int mouseY, float delta, CallbackInfo ci) {
         if (comboAfkHoverBtn != null) {
             comboAfkHoverBtn.visible = (mouseX >= 0 && mouseX <= 105 && mouseY >= 0 && mouseY <= 35);
         }
     }
 }
-
