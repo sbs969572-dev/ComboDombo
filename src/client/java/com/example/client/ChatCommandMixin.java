@@ -1,6 +1,5 @@
-package com.example.mixin.client;
+package com.example.client;
 
-import com.example.client.BackgroundBotManager;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
